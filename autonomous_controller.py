@@ -4,9 +4,7 @@ from controller import Robot
 robot = Robot()
 timestep = 32
 
-# ========================================
-# 1. INISIALISASI MOTOR
-# ========================================
+# INISIALISASI MOTOR
 wheel1 = robot.getDevice("wheel1")
 wheel2 = robot.getDevice("wheel2")
 wheel3 = robot.getDevice("wheel3")
@@ -18,10 +16,7 @@ for wheel in wheels:
     wheel.setPosition(float("inf"))
     wheel.setVelocity(0)
 
-
-# ========================================
-# 2. INISIALISASI 14 SENSOR
-# ========================================
+# INISIALISASI 14 SENSOR
 nama_sensor = [
     "distance_sensor_depan",
     "distance_sensor_depan_kiri",
@@ -46,31 +41,22 @@ for nama in nama_sensor:
     alat.enable(timestep)
     sensor.append(alat)
 
-
-# ========================================
-# 3. PENGATURAN
-# ========================================
+# PENGATURAN
 KECEPATAN_MAJU = 7.0
 KECEPATAN_BELOK = 5.0
 
 BATAS_OBSTACLE = 800
 
-# Durasi belok sekitar 0,8 detik
+# Durasi belok 
 DURASI_BELOK = round(550 / timestep)
 
-
-# ========================================
-# 4. STATUS ROBOT
-# ========================================
+# STATUS ROBOT
 keadaan = "MAJU"
 arah = "kiri"
 langkah = 0
 state_sebelumnya = ""
 
-
-# ========================================
-# 5. FUNGSI GERAK
-# ========================================
+# FUNGSI GERAK
 def berhenti():
     for roda in wheels:
         roda.setVelocity(0)
@@ -110,10 +96,7 @@ def pilih_arah(kiri, kanan):
     else:
         return "kanan"
 
-
-# ========================================
-# 6. PROGRAM UTAMA
-# ========================================
+# PROGRAM UTAMA
 while robot.step(timestep) != -1:
 
     # Baca seluruh sensor
@@ -143,9 +126,7 @@ while robot.step(timestep) != -1:
     depan_kiri_1 = nilai[12]
     depan_kiri_2 = nilai[13]
 
-    # ====================================
-    # 7. DETEKSI JALUR DEPAN
-    # ====================================
+    # DETEKSI JALUR DEPAN
     jalur_depan = min(
         depan,
         depan_kiri,
@@ -158,9 +139,7 @@ while robot.step(timestep) != -1:
         depan_kiri_2
     )
 
-    # ====================================
-    # 8. DEBUG NILAI SENSOR
-    # ====================================
+    # DEBUG NILAI SENSOR
     print(
         "Depan:", round(depan),
         "| Depan kiri:", round(depan_kiri),
@@ -173,9 +152,7 @@ while robot.step(timestep) != -1:
         "| Kiri 2:", round(depan_kiri_2)
     )
 
-    # ====================================
-    # 9. OUTPUT SAAT STATE BERUBAH
-    # ====================================
+    # OUTPUT SAAT STATE BERUBAH
     if keadaan != state_sebelumnya:
         print(
             "\nSTATE:", keadaan,
@@ -193,9 +170,7 @@ while robot.step(timestep) != -1:
 
         state_sebelumnya = keadaan
 
-    # ====================================
-    # 10. STATUS MAJU
-    # ====================================
+    # STATUS MAJU
     if keadaan == "MAJU":
 
         if jalur_depan < BATAS_OBSTACLE:
@@ -233,9 +208,7 @@ while robot.step(timestep) != -1:
         else:
             maju()
 
-    # ====================================
-    # 11. STATUS BELOK
-    # ====================================
+    # STATUS BELOK
     elif keadaan == "BELOK":
 
         if langkah < DURASI_BELOK:
@@ -249,8 +222,5 @@ while robot.step(timestep) != -1:
 
             print("Belok selesai. Robot lanjut maju.")
 
-
-# ========================================
-# 12. BERHENTI SAAT SIMULASI SELESAI
-# ========================================
+# BERHENTI SAAT SIMULASI SELESAI
 berhenti()
