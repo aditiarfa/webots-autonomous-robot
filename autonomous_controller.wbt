@@ -1,0 +1,343 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation 0.4867247299415614 0.4701979032342653 -0.7362153007493217 1.905157777963194
+  position -0.4094675587768876 2.257876547340857 5.173722303107161
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 2 2
+}
+Robot {
+  translation -0.4 0.6 0.0902085
+  rotation 0.6510517663878158 0.7590333167465486 0.00014680612546212783 -3.1411473959042775
+  children [
+    DistanceSensor {
+      translation -0.31 0.1 0
+      rotation 0 0 1 1.8325996938995748
+      name "distance_sensor_depan_kiri(2)"
+    }
+    DistanceSensor {
+      translation -0.31 0.1 0
+      rotation 0 0 1 1.3090003061004252
+      name "distance_sensor_depan_kiri(1)"
+    }
+    DistanceSensor {
+      translation -0.31 -0.1 0
+      rotation 0 0 1 1.3090003061004252
+      name "distance_sensor_depan_kanan(2)"
+    }
+    DistanceSensor {
+      translation -0.31 -0.1 0
+      rotation 0 0 1 1.8325996938995748
+      name "distance_sensor_depan_kanan(1)"
+    }
+    DistanceSensor {
+      translation 0.25 -0.1 0
+      rotation 0 0 1 -1.9634996938995748
+      name "distance_sensor_belakang_kanan"
+    }
+    DistanceSensor {
+      translation 0.25 0.1 0
+      rotation 0 0 1 -1.1780996938995747
+      name "distance_sensor_belakang_kiri"
+    }
+    DistanceSensor {
+      translation 0.1 -0.19 0.05
+      rotation 0 0 1 3.141592653589793
+      name "distance_sensor_roda_belakang_kanan"
+    }
+    DistanceSensor {
+      translation 0.1 0.19 0.05
+      name "distance_sensor_roda_belakang_kiri"
+    }
+    DistanceSensor {
+      translation -0.1 -0.19 0.05
+      rotation 0 0 1 3.141592653589793
+      name "distance_sensor_roda_depan_kanan"
+    }
+    DistanceSensor {
+      translation -0.1 0.19 0.05
+      name "distance_sensor_roda_depan_kiri"
+    }
+    DistanceSensor {
+      translation -0.31 0.1 0
+      rotation 0 0 1 1.5708
+      name "distance_sensor_depan_kiri"
+    }
+    DistanceSensor {
+      translation -0.31 -0.1 0
+      rotation 0 0 1 1.5708003061004252
+      name "distance_sensor_depan_kanan"
+    }
+    DistanceSensor {
+      translation 0.25 0 0
+      rotation 0 0 1 -1.5708
+      name "distance_sensor_belakang"
+    }
+    DistanceSensor {
+      translation -0.22 0 -0.02
+      rotation 0 0 1 1.5708
+      name "distance_sensor_depan"
+    }
+    Solid {
+      translation -0.22 0 -0.009
+      name "bamper_depan"
+      boundingObject Box {
+        size 0.03 0.07 0.05
+      }
+      physics Physics {
+      }
+    }
+    Pose {
+      translation -0.22 0 -0.009
+      children [
+        Shape {
+          geometry Box {
+            size 0.03 0.07 0.05
+          }
+        }
+      ]
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position 1021.633110094298
+        axis 0 1 0
+        anchor 0.1 0.12 0.062
+      }
+      device [
+        RotationalMotor {
+          name "wheel4"
+        }
+      ]
+      endPoint Solid {
+        translation 0.10000346162554997 0.1200000018476794 0.06201090970275672
+        rotation -0.2192821613091898 0.6898955640869859 -0.689898140586471 3.5733220481217858
+        children [
+          Shape {
+            geometry Cylinder {
+              height 0.08
+              radius 0.03
+            }
+          }
+        ]
+        name "solid(3)"
+        boundingObject Shape {
+          geometry Cylinder {
+            height 0.08
+            radius 0.03
+          }
+        }
+        physics Physics {
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position 788.7142249418664
+        axis 0 1 0
+        anchor 0.1 -0.12 0.062
+      }
+      device [
+        RotationalMotor {
+          name "wheel3"
+        }
+      ]
+      endPoint Solid {
+        translation 0.09998978325384189 -0.1199999981028651 0.06200513263610297
+        rotation 0.06172320222146324 -0.7057572229536508 0.705759866070804 3.018303056996883
+        children [
+          Shape {
+            geometry Cylinder {
+              height 0.08
+              radius 0.03
+            }
+          }
+        ]
+        name "solid(2)"
+        boundingObject Shape {
+          geometry Cylinder {
+            height 0.08
+            radius 0.03
+          }
+        }
+        physics Physics {
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position 1021.7480296286967
+        axis 0 1 0
+        anchor -0.1 0.12 0.062
+      }
+      device [
+        RotationalMotor {
+          name "wheel2"
+        }
+      ]
+      endPoint Solid {
+        translation -0.10000294657314003 0.11999999861065805 0.06201036734414593
+        rotation -0.2609993514268058 0.6825964621551717 -0.6825990099670741 3.652198587553264
+        children [
+          Shape {
+            geometry Cylinder {
+              height 0.08
+              radius 0.03
+            }
+          }
+        ]
+        name "solid(1)"
+        boundingObject Shape {
+          geometry Cylinder {
+            height 0.08
+            radius 0.03
+          }
+        }
+        physics Physics {
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position 788.8228400535444
+        axis 0 1 0
+        anchor -0.1 -0.12 0.062
+      }
+      device [
+        RotationalMotor {
+          name "wheel1"
+        }
+      ]
+      endPoint Solid {
+        translation -0.10001068126040115 -0.12000000137652164 0.06199865008993351
+        rotation 0.10025164214687678 -0.703543139509605 0.7035457761196661 2.941757741323299
+        children [
+          Shape {
+            geometry Cylinder {
+              height 0.08
+              radius 0.03
+            }
+          }
+        ]
+        boundingObject Shape {
+          geometry Cylinder {
+            height 0.08
+            radius 0.03
+          }
+        }
+        physics Physics {
+        }
+      }
+    }
+    Transform {
+      translation -0.1 -0.12 0.062
+      rotation 1 0 0 1.5708
+      scale 1.2 1.2 1
+      children [
+        Shape {
+          geometry Cylinder {
+            height 0.08
+            radius 0.03
+          }
+        }
+      ]
+    }
+    Transform {
+      translation 0.1 -0.12 0.062
+      rotation 1 0 0 1.5708
+      scale 1.2 1.2 1.2
+      children [
+        Shape {
+          geometry Cylinder {
+            height 0.08
+            radius 0.03
+          }
+        }
+      ]
+    }
+    Transform {
+      translation 0.1 0.12 0.062
+      rotation 1 0 0 1.5708
+      scale 1.2 1.2 1
+      children [
+        Shape {
+          geometry Cylinder {
+            height 0.08
+            radius 0.03
+          }
+        }
+      ]
+    }
+    Transform {
+      translation -0.1 0.12 0.062
+      rotation 1 0 0 1.5708
+      scale 1.2 1.2 1
+      children [
+        Shape {
+          geometry Cylinder {
+            height 0.08
+            radius 0.03
+          }
+        }
+      ]
+    }
+    Shape {
+      geometry Box {
+        size 0.4 0.2 0.1
+      }
+    }
+  ]
+  boundingObject Shape {
+    geometry Box {
+      size 0.4 0.2 0.1
+    }
+  }
+  physics Physics {
+  }
+  recognitionColors [
+    0 0 0
+  ]
+  controller "autonomous_controller"
+  controllerArgs [
+    ""
+    ""
+  ]
+}
+Solid {
+  translation 0 -0.4 0.075
+  children [
+    Shape {
+      geometry Box {
+        size 0.3 0.1 0.15
+      }
+    }
+  ]
+  name "obstacle 1"
+  boundingObject Box {
+    size 0.3 0.1 0.15
+  }
+}
+Solid {
+  translation -0.4 0.1 0.075
+  children [
+    Shape {
+      geometry Box {
+        size 0.3 0.1 0.15
+      }
+    }
+  ]
+  name "obstacle 2"
+  boundingObject Box {
+    size 0.3 0.1 0.15
+  }
+}
